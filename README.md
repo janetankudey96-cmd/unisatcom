@@ -108,7 +108,7 @@ Current authorization covers the reversible Phase 2 technical foundation, approv
 |---|---|---|
 | Phase 1 | Architecture and security planning | Completed |
 | Phase 2 | Reversible technical foundation | Closed with conditions |
-| Phase 3 | Partner and retailer management | Decision planning approved; implementation gated |
+| Phase 3 | Partner and retailer management | Phase 3C readiness review in progress; implementation gated |
 | Phase 4 | Repair workflow and technician management | Not Authorized |
 | Phase 5 | Commission and financial reporting | Not Authorized |
 | Phase 6 | Approved UNICOMMERCE API integration | Not Authorized |
