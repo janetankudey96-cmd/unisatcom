@@ -78,3 +78,9 @@ The UNICOMMERCE repository status was checked before/after closure and remains a
 The owner must review the local diff and explicitly authorize the first commit. Appropriate business/security/legal/finance stakeholders must record required decision approvals before Phase 3. Any cleanup of the extra root solution requires explicit approval. Phase 3 remains unauthorized.
 
 **Conclusion: PHASE 2 CLOSED WITH CONDITIONS**
+
+## 10. Documentation scope reconciliation
+
+This documentation-only reconciliation aligns `README.md`, this report, and `SYSTEM-ARCHITECTURE.md` with the verified scope: UNISATCOM is separate from UNICOMMERCE, and the repository is a local/test technical foundation rather than an operational retailer or repair portal. The current implementation is limited to a React portal shell, an ASP.NET Core API with health and system-status endpoints, and optional local/test PostgreSQL readiness using `SELECT 1` when configured. Business workflows and UNICOMMERCE integration remain unimplemented and unauthorized.
+
+The historical verification results above are the results recorded for Phase 2 closure; no additional application tests or builds were run as part of this documentation reconciliation. D-01 through D-20 remain Open. Phase 3 remains unauthorized. This reconciliation does not authorize production deployment, real data, external connections, or any business functionality. The existing threat model, integration boundaries, security decisions, closure conditions, and historical verification record remain in effect.
