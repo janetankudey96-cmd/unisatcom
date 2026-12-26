@@ -1,0 +1,51 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UniSatCom.Retailer.Api", "src\UniSatCom.Retailer.Api\UniSatCom.Retailer.Api.csproj", "{A094B7E2-CC35-4FDE-A132-EB1D11B55B8E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UniSatCom.Retailer.Domain", "src\UniSatCom.Retailer.Domain\UniSatCom.Retailer.Domain.csproj", "{D4D3D902-7774-43D9-8EA1-BA72C3F21431}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UniSatCom.Retailer.Application", "src\UniSatCom.Retailer.Application\UniSatCom.Retailer.Application.csproj", "{8522A2A1-3559-4161-BDBE-CF551D6DC06C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UniSatCom.Retailer.Infrastructure", "src\UniSatCom.Retailer.Infrastructure\UniSatCom.Retailer.Infrastructure.csproj", "{37C9B82E-6BE5-4B22-AEF9-D485C26AD8C5}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UniSatCom.Retailer.UnitTests", "tests\UniSatCom.Retailer.UnitTests\UniSatCom.Retailer.UnitTests.csproj", "{3DA44B1F-4A2B-4F39-A44E-3C94F60B6B0A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UniSatCom.Retailer.IntegrationTests", "tests\UniSatCom.Retailer.IntegrationTests\UniSatCom.Retailer.IntegrationTests.csproj", "{B547E3E1-9BB9-4655-80E0-2F893B8D8C02}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{A094B7E2-CC35-4FDE-A132-EB1D11B55B8E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A094B7E2-CC35-4FDE-A132-EB1D11B55B8E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A094B7E2-CC35-4FDE-A132-EB1D11B55B8E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A094B7E2-CC35-4FDE-A132-EB1D11B55B8E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D4D3D902-7774-43D9-8EA1-BA72C3F21431}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D4D3D902-7774-43D9-8EA1-BA72C3F21431}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D4D3D902-7774-43D9-8EA1-BA72C3F21431}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D4D3D902-7774-43D9-8EA1-BA72C3F21431}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8522A2A1-3559-4161-BDBE-CF551D6DC06C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8522A2A1-3559-4161-BDBE-CF551D6DC06C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8522A2A1-3559-4161-BDBE-CF551D6DC06C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8522A2A1-3559-4161-BDBE-CF551D6DC06C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{37C9B82E-6BE5-4B22-AEF9-D485C26AD8C5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{37C9B82E-6BE5-4B22-AEF9-D485C26AD8C5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{37C9B82E-6BE5-4B22-AEF9-D485C26AD8C5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{37C9B82E-6BE5-4B22-AEF9-D485C26AD8C5}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3DA44B1F-4A2B-4F39-A44E-3C94F60B6B0A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3DA44B1F-4A2B-4F39-A44E-3C94F60B6B0A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3DA44B1F-4A2B-4F39-A44E-3C94F60B6B0A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3DA44B1F-4A2B-4F39-A44E-3C94F60B6B0A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B547E3E1-9BB9-4655-80E0-2F893B8D8C02}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B547E3E1-9BB9-4655-80E0-2F893B8D8C02}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B547E3E1-9BB9-4655-80E0-2F893B8D8C02}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B547E3E1-9BB9-4655-80E0-2F893B8D8C02}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json.schemastore.org/launchsettings.json",
+  "profiles": {
+    "http-development": {
+      "commandName": "Project",
+      "dotnetRunMessages": true,
+      "launchBrowser": false,
+      "applicationUrl": "http://localhost:5155",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "ConnectionStrings__Development": "Host=127.0.0.1;Port=55433;Database=unisatcom_dev;Username=unisatcom_dev;Password=local-only-change-this-value;Include Error Detail=false"
+      }
+    }
+  }
+}

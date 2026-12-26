@@ -1,0 +1,52 @@
+name: Backend CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: backend-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:17.6-alpine
+        env:
+          POSTGRES_DB: unisatcom_test
+          POSTGRES_USER: unisatcom_test
+          POSTGRES_PASSWORD: disposable-ci-only-password
+        ports:
+          - 55434:5432
+        options: >-
+          --health-cmd "pg_isready -U unisatcom_test -d unisatcom_test"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Restore
+        run: dotnet restore backend/UniSatCom.Retailer.sln
+      - name: Build
+        run: dotnet build backend/UniSatCom.Retailer.sln --configuration Release --no-restore
+      - name: Unit tests
+        run: dotnet test backend/tests/UniSatCom.Retailer.UnitTests/UniSatCom.Retailer.UnitTests.csproj --configuration Release --no-build
+      - name: Integration API tests
+        run: dotnet test backend/tests/UniSatCom.Retailer.IntegrationTests/UniSatCom.Retailer.IntegrationTests.csproj --configuration Release --no-build
+        env:
+          ASPNETCORE_ENVIRONMENT: Testing
+          ConnectionStrings__Testing: "Host=127.0.0.1;Port=55434;Database=unisatcom_test;Username=unisatcom_test;Password=disposable-ci-only-password;Include Error Detail=false"
+      - name: PostgreSQL readiness integration test
+        run: dotnet test backend/tests/UniSatCom.Retailer.IntegrationTests/UniSatCom.Retailer.IntegrationTests.csproj --configuration Release --no-build --filter FullyQualifiedName~PostgreSqlReadinessTests
+        env:
+          UNISATCOM_TEST_POSTGRES_CONNECTION: "Host=127.0.0.1;Port=55434;Database=unisatcom_test;Username=unisatcom_test;Password=disposable-ci-only-password;Include Error Detail=false"

@@ -1,0 +1,8 @@
+@UniSatCom.Retailer.Api_HostAddress = http://localhost:5155
+
+GET {{UniSatCom.Retailer.Api_HostAddress}}/health/live
+Accept: application/json
+
+###
+GET {{UniSatCom.Retailer.Api_HostAddress}}/api/v1/system/status
+Accept: application/json

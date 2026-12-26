@@ -1,0 +1,22 @@
+# Optional Development only. Compose v2 features required for this file.
+name: unisatcom-retailer-network
+services:
+  postgres-dev:
+    image: postgres:17.6-alpine
+    profiles: ["database"]
+    environment:
+      POSTGRES_DB: unisatcom_dev
+      POSTGRES_USER: unisatcom_dev
+      POSTGRES_PASSWORD: ${UNISATCOM_DEV_DB_PASSWORD:?Set a local-only password in your shell}
+    ports:
+      - "127.0.0.1:55433:5432"
+    volumes:
+      - unisatcom-dev-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U unisatcom_dev -d unisatcom_dev"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  unisatcom-dev-pgdata:

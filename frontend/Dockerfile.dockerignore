@@ -1,0 +1,13 @@
+**/node_modules
+**/dist
+**/test-results
+**/playwright-report
+.git
+backend
+.github
+scripts
+.gitignore
+*.sln
+Directory.Build.props
+global.json
+README.md

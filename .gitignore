@@ -1,0 +1,39 @@
+# .NET
+**/bin/
+**/obj/
+.vs/
+*.user
+*.suo
+TestResults/
+coverage/
+
+# Node / frontend
+**/node_modules/
+**/dist/
+**/coverage/
+**/.vite/
+**/playwright-report/
+**/test-results/
+**/coverage/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+*.pfx
+*.p12
+*.pem
+*.key
+
+# Local database data / backups
+**/pgdata/
+**/postgres-data/
+*.dump
+*.backup
+*.bak
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
