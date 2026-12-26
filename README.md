@@ -2,9 +2,9 @@
 
 UNISATCOM is a separate retailer and mobile-repair partner system from UNICOMMERCE. The current repository is only a local/test technical foundation, not an operational retailer or repair portal. It contains a React portal shell, a small ASP.NET Core API providing health and system-status endpoints, and an optional local/test PostgreSQL readiness check. Operational business workflows and UNICOMMERCE integration remain unimplemented and unauthorized.
 
-> **Project status: Phase 2 foundation closed with conditions. Phase 3 is not authorized.**
+> **Project status: Phase 2 foundation closed with conditions. Phase 3 decision planning approved; operational implementation remains gated.**
 >
-> This repository supports only the reversible Phase 2 technical foundation and this documentation reconciliation. A roadmap entry or architecture recommendation is not implementation authorization.
+> The Business Owner/Product Owner has approved D-01 through D-20, and the Business Owner confirms that the lawyer approved the full decision package, including USC-DPP-2026-001. These approvals authorize documentation reconciliation and continued gated planning; they do not authorize live workflows, financial operations, external integrations, or production deployment.
 
 ## Technology stack
 
@@ -102,19 +102,19 @@ The API accepts Development and Testing environments only. Supply safe, local-on
 
 ## Authorization and roadmap
 
-Current authorization covers only the reversible Phase 2 technical foundation and this documentation reconciliation. The following remain unauthorized: live authentication/authorization; real customer or retailer data; operational retailer registration; repair submissions and job management; technician assignment workflows; commission calculations and financial ledgers; payouts, payments, and refunds; external APIs and UNICOMMERCE integration; production database migrations; production deployment; and production credentials or external service connections.
+Current authorization covers the reversible Phase 2 technical foundation, approved Phase 3 decision planning, and this documentation reconciliation. D-01 through D-20 have Business Owner/Product Owner approval; the Business Owner confirms lawyer approval of the complete package. Independent security, finance/accounting, and technical/hosting reviews remain outstanding where applicable. The following remain unauthorized pending the applicable reviews and separate phase-specific authorization: live authentication/authorization; real customer or retailer data; operational retailer registration; repair submissions and job management; technician assignment workflows; commission calculations that create payment obligations and financial ledgers; payouts, payments, and refunds; external APIs and UNICOMMERCE integration; production database migrations; production deployment; and production credentials or external service connections.
 
 | Phase | Intended direction | Status |
 |---|---|---|
 | Phase 1 | Architecture and security planning | Completed |
 | Phase 2 | Reversible technical foundation | Closed with conditions |
-| Phase 3 | Partner and retailer management | Not Authorized |
+| Phase 3 | Partner and retailer management | Phase 3C readiness review in progress; implementation gated |
 | Phase 4 | Repair workflow and technician management | Not Authorized |
 | Phase 5 | Commission and financial reporting | Not Authorized |
 | Phase 6 | Approved UNICOMMERCE API integration | Not Authorized |
 | Phase 7 | Production readiness and deployment | Not Authorized |
 
-A roadmap entry, recommendation, or proposal is not implementation authorization. Review `docs/architecture/OPEN-DECISIONS.md` and the other architecture records; do not infer approval from recommendations. D-01 through D-20 remain Open. Preserve the existing threat model, integration boundaries, security decisions, and Phase 2 conditions. No Phase 3 work may begin without separate explicit authorization.
+A roadmap entry, recommendation, or proposal is not implementation authorization. Review `docs/architecture/OPEN-DECISIONS.md` and `docs/architecture/PHASE-3B-DECISION-AND-APPROVAL-REGISTER.md`. D-01 through D-20 are approved at Business Owner/Product Owner level; the Business Owner confirms lawyer approval of the full package. Security, finance/accounting, and technical/hosting sign-offs remain outstanding. Preserve the existing threat model, integration boundaries, security decisions, and Phase 2 conditions. No gated operational Phase 3 work may begin without the applicable independent reviews and separate explicit phase authorization.
 
 ## Security and contribution boundaries
 
@@ -123,3 +123,12 @@ A roadmap entry, recommendation, or proposal is not implementation authorization
 - Do not use UNICOMMERCE credentials or endpoints from this repository.
 - Keep the two systems' databases, authentication stores, and secrets separate.
 - Do not treat architecture proposals as approved decisions or authorization.
+
+
+## Decision approvals and current gates
+
+The Business Owner, acting as sole proprietor and Product Owner, approved D-01 through D-20. The Business Owner has also confirmed that their lawyer approved the full decision package, including the Data Protection & Customer Privacy Policy (USC-DPP-2026-001). The lawyer's written approval evidence must be retained in the project records; this repository update records the owner's confirmation and does not independently verify a lawyer's signature.
+
+Independent security, finance/accounting, and technical/hosting reviews remain outstanding where applicable. Any UNICOMMERCE integration also requires separate authorization from the relevant UNICOMMERCE owner/API authority. Sole proprietorship does not remove these independent review requirements.
+
+The approvals do not authorize live customer/device data, production authentication, operational repair or retailer workflows, financial transactions, payouts/refunds, external integrations, production migrations, or deployment. See the Phase 3B decision and approval register for the detailed approval matrix and boundaries.

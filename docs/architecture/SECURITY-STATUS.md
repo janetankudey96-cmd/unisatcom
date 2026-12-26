@@ -33,8 +33,15 @@
 
 ## Required next security gates
 
-1. Approve D-17 identity/session and D-01/D-02 tenant membership model before auth/authorization implementation.
+1. Complete independent Security review of the Business Owner/Product Owner-approved D-17 identity/session and D-01/D-02 tenant membership direction before auth/authorization implementation.
 2. Approve D-06 customer-data role and D-18 Ghana privacy/legal/recordkeeping review before collecting PII.
 3. Threat-model implementation, role matrix, cross-tenant tests, dependency/secret scans and security review before enabling users.
 4. Select secret/key management, TLS topology, private storage, audit retention, monitoring and backup/restore before staging.
 5. Obtain formal production security/legal approval before any public deployment or real data/money handling.
+
+
+## Phase 3.1 decisions — approved design, not implemented
+
+On 26 December 2026, the Business Owner approved a same-origin BFF with server-managed sessions, Secure/HttpOnly host-only cookies, SameSite=Strict as the default subject to documented compatibility review, anti-forgery tokens for state-changing requests, and server-side session/membership/role validation on every protected request. Access must be invalidated/re-evaluated after logout, suspension, membership revocation or role changes. The Business Owner also deferred all Phase 3 binary uploads; only structured evidence metadata and out-of-band reference IDs are allowed. These capabilities remain **not implemented**.
+
+The detailed design is in `PHASE-3.1-DETAILED-DESIGN-BASELINE.md`. Security review findings remain open until independently inspected and formally closed; no security certification or production approval is implied.

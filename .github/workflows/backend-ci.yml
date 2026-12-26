@@ -22,7 +22,7 @@ jobs:
         env:
           POSTGRES_DB: unisatcom_test
           POSTGRES_USER: unisatcom_test
-          POSTGRES_PASSWORD: disposable-ci-only-password
+          POSTGRES_PASSWORD: unisatcom-ci-${{ github.run_id }}-${{ github.run_attempt }}-pg
         ports:
           - 55434:5432
         options: >-
@@ -45,8 +45,8 @@ jobs:
         run: dotnet test backend/tests/UniSatCom.Retailer.IntegrationTests/UniSatCom.Retailer.IntegrationTests.csproj --configuration Release --no-build
         env:
           ASPNETCORE_ENVIRONMENT: Testing
-          ConnectionStrings__Testing: "Host=127.0.0.1;Port=55434;Database=unisatcom_test;Username=unisatcom_test;Password=disposable-ci-only-password;Include Error Detail=false"
+          ConnectionStrings__Testing: "Host=127.0.0.1;Port=55434;Database=unisatcom_test;Username=unisatcom_test;Password=unisatcom-ci-${{ github.run_id }}-${{ github.run_attempt }}-pg;Include Error Detail=false"
       - name: PostgreSQL readiness integration test
         run: dotnet test backend/tests/UniSatCom.Retailer.IntegrationTests/UniSatCom.Retailer.IntegrationTests.csproj --configuration Release --no-build --filter FullyQualifiedName~PostgreSqlReadinessTests
         env:
-          UNISATCOM_TEST_POSTGRES_CONNECTION: "Host=127.0.0.1;Port=55434;Database=unisatcom_test;Username=unisatcom_test;Password=disposable-ci-only-password;Include Error Detail=false"
+          UNISATCOM_TEST_POSTGRES_CONNECTION: "Host=127.0.0.1;Port=55434;Database=unisatcom_test;Username=unisatcom_test;Password=unisatcom-ci-${{ github.run_id }}-${{ github.run_attempt }}-pg;Include Error Detail=false"
