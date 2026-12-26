@@ -64,3 +64,10 @@ Recommended commission formula is in SYSTEM-ARCHITECTURE.md. Calculation basis, 
 ## Data lifecycle proposal (requires approval)
 
 Operational customer contact and repair attachments are retained only while needed for service, dispute/warranty/legal obligations, then deleted or de-identified under an approved schedule. Partner, financial ledger, payout and audit data may require longer statutory/business retention; periods must be set by Ghana-qualified legal/accounting review. Legal hold pauses deletion. Backups are encrypted, access-restricted, retention-limited, and restore-tested; deletion from backups follows documented expiry/crypto-erasure policy.
+
+
+## Phase 3.1 approved evidence and lifecycle addendum — 26 December 2026
+
+For Phase 3, replace the earlier proposed `EvidenceReference` object-key/digest/scan model with metadata-only evidence records: controlled evidence type, checklist/assertion metadata, opaque out-of-band verification reference ID, verification state, reviewer/time/reason, and retention/disposition metadata. The reference ID is not a URL, credential or authorization capability. No binary, object key, upload URL, content digest, file scan state or file storage record is part of Phase 3.
+
+Phase 3 partner statuses are limited to `PendingReview`, `Approved`, `Rejected` and `Suspended`; transitions are PendingReview→Approved/Rejected and Approved↔Suspended. Rejected is terminal for that application. Any permitted reapplication creates a new linked application. Defer `Closed` state and commands from Phase 3. Use PostgreSQL `xmin` for optimistic concurrency after provider mapping is validated; PartnerCode uses a unique constraint and bounded retry only on unique collision. See `PHASE-3.1-DETAILED-DESIGN-BASELINE.md`. These are design constraints, not a schema or migration authorization.
