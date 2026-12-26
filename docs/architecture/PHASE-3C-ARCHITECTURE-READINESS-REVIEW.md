@@ -104,11 +104,11 @@ Do not combine repair, finance or UNICOMMERCE integration into this delivery.
 - The current security model and threat model are design documents, not implementation evidence or security certification.
 - The decision approval register records lawyer approval on the Business Owner's confirmation. Retain the actual written approval; do not publish confidential legal advice or privileged correspondence into a public repository.
 - No UNICOMMERCE integration, data sharing, shared identity, credentials, databases or repository changes are permitted by this review.
-- The branch review is documentation-only. No local Windows repository has been changed, no application tests have been executed in this review, and no production system was accessed.
+- GitHub Actions exposed an existing backend CI defect on run #5: restore, build, unit tests and the general integration API tests passed, but the dedicated PostgreSQL readiness test failed because the workflow supplies `disposable-ci-only-password`, which `DatabaseOptionsValidator` explicitly rejects as a placeholder. The test itself reads `UNISATCOM_TEST_POSTGRES_CONNECTION`; the workflow supplies that variable, so the immediate mismatch is the deliberately blacklisted password value. Fix the isolated CI test credential/configuration without weakening the production-safety validator, then rerun backend CI. The latest backend/frontend push runs on the current branch were still in progress at the time of this review; no green result is claimed.
 
 ## 8. Exit status
 
-**Phase 3C readiness review: IN PROGRESS — NOT READY FOR OPERATIONAL IMPLEMENTATION.**
+**Phase 3C readiness review: IN PROGRESS — NOT READY FOR OPERATIONAL IMPLEMENTATION.** The documentation branch is ready for draft review; the existing backend CI failure and independent specialist reviews remain open.
 
 It may be closed when:
 - Stale architecture status statements are reconciled.
