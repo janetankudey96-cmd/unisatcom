@@ -149,8 +149,8 @@ Before any operational coding proposal is submitted, detailed tests must cover a
 |---|---|---|
 | IMP-01 High — evidence storage ambiguity | **Design decision made:** all Phase 3 binary uploads deferred; metadata/out-of-band reference only | Reconcile data model, API contracts and implementation specification; independent reviewers confirm no upload/object-key design remains |
 | IMP-02 High — auth architecture undecided | **Design decision made:** same-origin BFF, server-managed HttpOnly/Secure cookie session, CSRF protection; SameSite=Strict default subject to compatibility review | Reconcile Security Model, System Architecture, API Contracts and tests; Security reviewer validates cookie/CSRF/session/revocation details |
-| IMP-03 Medium — duplicate applicant matching | **Proposed design specified; reviewer/owner validation pending** | Approve necessity/normalization/keyed HMAC/retention; verify generic responses and anti-enumeration tests |
-| IMP-04 Medium — invitations/recovery/offboarding/last owner | **Proposed role and lifecycle safeguards specified; permission matrix approval pending** | Complete endpoint-to-role matrix; approve recovery/owner-transfer exceptions; prove concurrency-safe last-owner invariant |
+| IMP-03 Medium — duplicate applicant matching | **Design specified and reconciled:** deterministic normalization, versioned keyed HMAC, staged key rotation, defined manual-review thresholds and generic responses | Independent Security/privacy review; approve retention/rotation cadence and verify anti-enumeration tests |
+| IMP-04 Medium — invitations/recovery/offboarding/last owner | **Design specified and reconciled:** published endpoint-to-role matrix, invitation/recovery/offboarding controls and parent-Partner-row serialization for last Owner | Owner approval of exceptional recovery/transfer policy; independent Security review and concurrency-negative-test evidence |
 | IMP-05 Medium — migrations and PartnerCode collision | **Design baseline specified** | Technical reviewer validates EF/Npgsql xmin mapping, standalone migration pipeline, bounded collision retry and destructive-test safeguards |
 | IMP-06 Low — Closed lifecycle ambiguity | **Design decision made:** Closed state/command/UI excluded from Phase 3 | Reconcile lifecycle/data/API/specification; independent reviewer confirms rejected application and reapplication behavior |
 
@@ -162,13 +162,13 @@ The prior independent review packs were limited-scope automated document reviews
 
 - **SEC-01 / THR-01:** independent line-by-line review of the complete baseline document set at a stated commit SHA, with a document-to-finding review matrix.
 - **SEC-02:** independent Security acceptance of the selected BFF/session model and its threat controls.
-- **SEC-03:** approved revocation propagation SLA and demonstrated per-request negative tests.
+- **SEC-03:** zero-second subsequent-request revocation SLA is now specified; independent Security must validate the no-cache/per-request database design and inspect negative-test evidence.
 - **SEC-04:** enforced applicant/reviewer separation and privileged access controls, including time-bound support elevation.
 - **SEC-05:** repository visibility decision or approved documentation sanitization. Repository visibility is not changed by this work.
 - **THR-02:** standalone migration process, xmin concurrency and safe test teardown validation.
-- **THR-03:** upload deferral reconciled across all relevant artifacts.
-- **THR-04:** fail-closed startup validation and negative startup tests must be specified in the appropriate architecture/testing baseline before coding.
-- **THR-05:** exact SDK/runtime pinning, lockfile and dependency patch policy require documented disposition.
+- **THR-03:** upload deferral is reconciled across the Phase 3 baseline artifacts; independent Technical/Hosting reviewer must confirm no contradictory storage/upload capability remains.
+- **THR-04:** specify and verify fail-closed startup configuration using `ValidateOnStart()` (or equivalent) for required secrets, public origins, environment flags and database identity; add negative startup tests proving missing, placeholder, malformed or unsafe values prevent startup. No such implementation/test result is claimed by this documentation update.
+- **THR-05:** document and verify exact .NET SDK pinning with `global.json`, Node pinning with `.nvmrc` plus `package.json` `engines`, committed npm lockfile with `npm ci`, .NET locked restore, and a dependency patch/vulnerability review cadence. Presence and CI enforcement must be verified at the reviewed commit; no implementation result is claimed here.
 
 Security/Technical approval of this design is not a Ghana legal/privacy opinion, penetration test, production readiness approval or permission to process real data.
 
@@ -180,7 +180,8 @@ Security/Technical approval of this design is not a Ghana legal/privacy opinion,
 - [x] Documented standalone migrations, xmin and bounded PartnerCode retry baseline.
 - [x] Reconcile DATA-MODEL.md, API-CONTRACTS.md, SECURITY-MODEL.md, SYSTEM-ARCHITECTURE.md, TESTING-STRATEGY.md and USC-P3-IMP-001 with the approved P3.1 design and joint-review precision notes.
 - [ ] Independent reviewers inspect the reconciled artifacts at one exact commit and verify no contradictory active text remains.
-- [ ] Complete endpoint-to-role matrix and owner invitation/recovery/offboarding approval.
+- [x] Publish the Phase 3 endpoint-to-role permission matrix in API-CONTRACTS.md and reference it from SECURITY-MODEL.md.
+- [ ] Obtain owner approval for invitation/recovery/offboarding exceptions and remaining MFA/session-expiry policy.
 - [ ] Security reviewer inspects all required baseline documents and closes applicable findings.
 - [ ] Technical/Hosting reviewer inspects all required baseline documents and closes applicable findings.
 - [ ] CI verification on the updated draft branch recorded by exact SHA.
