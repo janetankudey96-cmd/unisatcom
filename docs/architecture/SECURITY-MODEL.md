@@ -46,8 +46,8 @@ Server computes all prices, commission state and balance from versioned rule/quo
 Audit actor/service, effective partner scope, action, target IDs, UTC time, before/after redacted summary, reason/ticket, outcome, correlation/idempotency IDs for:
 
 - Login/security changes, membership grants/revocations, role/permission changes, failed authorization on sensitive objects.
-- Partner application evidence access, decisions, status suspension/reactivation/closure.
-- Repair creation, view of protected customer fields, assignment/transfer, transitions, diagnosis/notes visibility, attachment upload/download/delete/scan, quote acceptance, cancellation/failure/completion/delivery and dispute/warranty actions.
+- Partner application evidence-metadata access, decisions, status suspension/reactivation.
+- Repair creation, view of protected customer fields, assignment/transfer, transitions, diagnosis/notes visibility, (future-phase only) attachment upload/download/delete/scan, quote acceptance, cancellation/failure/completion/delivery and dispute/warranty actions.
 - Pricing/commission rule proposal/approval/effective change, earning posting, adjustment/reversal/dispute, payout initiation/approval/submission/confirmation/failure, and reconciliation resolution.
 - UNICOMMERCE credentials/config changes, request intent/attempt/result, idempotency conflicts and manual recovery.
 - Exports, support access, retention deletion/legal hold, and administrative configuration.
@@ -56,7 +56,7 @@ Audit storage is append-only/restricted, monitored and retained under approved p
 
 ## Retention, backups, monitoring
 
-Propose minimize/retain customer contact and attachments only for repair, warranty/dispute and approved legal/accounting periods; schedule deletion/de-identification, retain legal holds, audit deletion itself, and document customer rights workflow. Partner/accounting ledger/audit retention period requires Ghana-qualified accounting/legal/privacy advice. Encrypt backups and object storage, segregate keys/roles, define RPO/RTO, keep immutable/isolated backups, test restore and access controls, and define expiry/deletion from backup copies. Configure alerts for cross-tenant denial spikes, privileged changes, payout/reconciliation anomalies, upload scanning failures, auth abuse, integration unknown outcomes and backup failures. Exact intervals/owners require operations approval.
+Propose minimize/retain customer contact and attachments only for repair, warranty/dispute and approved legal/accounting periods; schedule deletion/de-identification, retain legal holds, audit deletion itself, and document customer rights workflow. Partner/accounting ledger/audit retention period requires Ghana-qualified accounting/legal/privacy advice. Encrypt backups and object storage, segregate keys/roles, define RPO/RTO, keep immutable/isolated backups, test restore and access controls, and define expiry/deletion from backup copies. Configure alerts for cross-tenant denial spikes, privileged changes, payout/reconciliation anomalies (future phase), authentication abuse, integration unknown outcomes (future phase) and backup failures. Exact intervals/owners require operations approval.
 
 ## Ghana launch considerations — not legal advice
 
@@ -72,3 +72,26 @@ Test cross-tenant IDOR and multi-membership context switching; technician transf
 The Business Owner has selected the same-origin BFF with server-managed sessions, Secure/HttpOnly host-only cookies, SameSite=Strict as the default subject to documented compatibility review, and anti-forgery tokens plus Origin validation for state-changing requests. Every protected request revalidates session, account, active partner membership and permission server-side. Logout, suspension, membership revocation and role changes require server-side invalidation/re-evaluation. Browser storage must not contain session or bearer secrets. This supersedes the earlier undecided cookie-versus-bearer sentence above. Phase 3 binary evidence uploads are deferred; only structured metadata and out-of-band reference IDs are permitted. No object keys, raw files, upload/download routes or public evidence URLs in Phase 3.
 
 See `PHASE-3.1-DETAILED-DESIGN-BASELINE.md` for cookie/CSRF controls, proposed role matrix, invitation/recovery/offboarding safeguards, duplicate detection, last-owner invariant and remaining review conditions. These are design requirements, not implemented controls or independent Security approval.
+
+
+## Phase 3.1 approved BFF and revocation semantics
+
+The revocation propagation SLA is **0 seconds (immediate) for every subsequent protected HTTP request after the revocation transaction commits**. Each protected request must query authoritative server-side session, account, partner status, membership and role state. There is no in-memory authorization/session-membership cache and no stale authorization snapshot. A request that completed its authorization check before the revocation commit may be in flight and is not guaranteed to be cancelled; the next request whose authorization check occurs after commit must be denied. This is the precise meaning of immediate revocation for this design.
+
+### HMAC duplicate-detection key management and matching policy
+
+Use a dedicated HMAC-SHA-256 key held only in the server-side secret manager, separate from session-signing, encryption and other application secrets. Store a key-version identifier beside each keyed matching value; never store the raw source identifier solely for matching. Rotation is versioned and staged: introduce the new active key version, compute new-version values for records whose source values are lawfully retained, query both active and still-valid prior versions during a bounded migration window, verify coverage, then retire the old key and delete old-version values. Old keys must not be retained indefinitely; rotation and destruction are audited. A key compromise triggers immediate key retirement and incident handling. Exact retention period and rotation cadence must be approved before implementation.
+
+Matching thresholds are review signals only and never automatic rejection: (1) exact normalized business registration identifier match, where collection is independently justified, routes to restricted manual review; (2) both verified normalized business phone and verified business email matching routes to high-priority manual review; (3) a single verified contact match is a weak signal and cannot alone block an application. Shared family/agent contacts and multi-branch businesses require human resolution. Public responses remain generic and must not disclose a match or another applicant. Normalization rules and the matching policy version are recorded for reproducibility.
+
+### Last active Partner Owner concurrency control
+
+Every membership mutation that could revoke, suspend, disable or demote an active Partner Owner must, inside its transaction, acquire a row-level lock on the parent Partner first (equivalent to `SELECT id FROM partners WHERE id = @partnerId FOR UPDATE`). Only after the lock is held may the transaction count remaining active Partner Owner memberships. If the mutation would leave zero active Owners, reject it unless a verified replacement Owner is activated in the same transaction. All ownership-changing code paths must follow this lock order; lock membership rows afterward in deterministic order. Persist the membership mutation and audit event atomically. PostgreSQL `xmin` protects individual row updates but does not replace the parent Partner lock that serializes competing owner changes.
+
+### MFA and session expiry — mandatory pre-coding decisions
+
+MFA is mandatory for every Partner Reviewer, Platform Technical Administrator and Security Auditor/Support account. Partner Owner, Partner Admin and Partner Staff MFA policy must be explicitly approved before any partner account authentication is implemented; developers must not choose a weaker default. Exact idle and absolute session lifetime values, reauthentication triggers and concurrent-session policy likewise require documented Security/Business Owner approval before coding. Until those decisions are recorded, authentication implementation remains blocked.
+
+### Phase 3 permission baseline
+
+The endpoint-to-role permission matrix in `API-CONTRACTS.md` is normative for Phase 3 design. No generic Admin permission exists; Partner Admin cannot transfer ownership or approve applications; Platform Technical Administrator has no implied business-data access; support/auditor access is read-only, time-limited, ticket/reason-bound and audited. No repair, customer, finance, payout or UNICOMMERCE permission is in Phase 3.
