@@ -50,9 +50,9 @@ Deliver a secure, auditable partner-management foundation that allows a retailer
 - Every tenant-owned query and command is scoped and authorized server-side. Hiding UI controls is not an authorization control.
 - PartnerCode is unique and non-secret; it is not an authentication factor or bearer capability.
 - Partner approval, rejection, suspension and reactivation are attributable, reasoned and auditable. No self-approval.
-- Membership revocation and partner suspension must take effect promptly for subsequent requests; active sessions cannot retain stale authorization.
+- Membership revocation and partner suspension take effect immediately for every subsequent protected request after the revocation transaction commits (zero-second SLA). The BFF queries authoritative session/account/partner/membership/role state on every protected request; no in-memory authorization cache is permitted. A request whose authorization check completed before commit may remain in flight; the next request must fail closed.
 - Historical partner, membership and status-event records are preserved. No destructive deletion to represent suspension or closure.
-- Sensitive evidence is private and minimum-necessary. Evidence files are not served from a public web root or unrestricted static path.
+- Phase 3 evidence is structured metadata plus opaque out-of-band verification reference IDs only. No binary evidence, object key, upload/download/preview endpoint, object storage or scan pipeline is permitted in Phase 3.
 - Audit records exclude passwords, tokens, raw evidence, session secrets and unnecessary personal data.
 - No live personal data is used during implementation or CI. Use synthetic fixtures only.
 - No financial or repair domain entities/endpoints are introduced in Phase 3.
@@ -100,18 +100,18 @@ Alternative terminal outcome: `Rejected`. A rejected application may be resubmit
 
 `PendingReview → Approved → Suspended → Approved`
 
-`Rejected` and `Closed` are terminal or controlled states under a separately approved transition policy.
+`Rejected` is terminal for its application. Reapplication, if permitted by approved policy, creates a new linked application. `Closed` is excluded from Phase 3 entirely.
 
 - Only an authorized independent reviewer may approve.
 - Suspension records reason, actor, timestamp and scope. It blocks partner access and new activity; Phase 3 has no repair jobs or financial obligations to process.
 - Reactivation is a new reviewed, audited transition; it is not deletion of the suspension event.
-- Closure policy, appeal process and retention rules must be defined before implementing closure if it is included at all. If not resolved, defer closure UI/command.
+- Phase 3 has no closure policy, state, command, endpoint or UI; do not add one.
 
 ## 6. Membership, role and active-context model
 
 ### Role design baseline
 
-The exact permission matrix is a Security-review deliverable. The initial role candidates are:
+The Phase 3 endpoint-to-role permission matrix is defined in `API-CONTRACTS.md` and is normative for design review. The role boundaries are:
 
 - **Partner Owner:** manage approved partner profile and invite/manage permitted partner staff.
 - **Partner Admin:** manage permitted memberships/profile functions when explicitly delegated.
@@ -127,7 +127,7 @@ Do not implement an unrestricted generic Admin role. Do not introduce Technician
 - One user may hold memberships in multiple partner businesses.
 - A partner may have multiple individual staff accounts.
 - Membership status and role are scoped to a specific PartnerId.
-- Invitation/acceptance, recovery, offboarding and last-owner protections must be defined before enabling staff self-service.
+- Invitation/acceptance, recovery, offboarding and last-owner protections follow `PHASE-3.1-DETAILED-DESIGN-BASELINE.md`; owner-changing transactions must lock the parent Partner row `FOR UPDATE` before counting active Owners.
 - A user cannot elevate their own role or create an unapproved privileged membership.
 - Role changes and revocation are audited.
 
@@ -141,7 +141,7 @@ Do not implement an unrestricted generic Admin role. Do not introduce Technician
 
 ## 7. API and portal work packages
 
-These are proposed API capabilities, not existing routes. Exact routes, DTOs, status codes and identity/session architecture require Security and Technical/Hosting review before implementation.
+These are proposed API capabilities, not existing routes. Exact routes and DTOs require Security and Technical/Hosting review before implementation. The owner-selected identity/session architecture is the same-origin BFF with server-managed Secure/HttpOnly/host-only cookies, SameSite=Strict default subject to compatibility review, CSRF token and Origin validation; see the P3.1 baseline.
 
 | Work package | Capability | Required controls |
 |---|---|---|
@@ -169,7 +169,7 @@ No production-grade or operational authentication code is authorized by this doc
 - Privileged access, support access and emergency access.
 - Secret/key storage, rotation and environment separation.
 
-A same-origin secure cookie/BFF model may be evaluated against a short-lived bearer model; neither is selected here. Do not store privileged tokens in browser localStorage. Do not reuse UNICOMMERCE identity or secrets.
+The same-origin BFF model is selected for Phase 3; a browser bearer-token alternative is not part of this design. No session or bearer secret may be stored in browser localStorage/sessionStorage. Do not reuse UNICOMMERCE identity or secrets. Exact idle/absolute expiry and MFA policy remain mandatory pre-coding decisions.
 
 ## 9. Testing and acceptance criteria
 
@@ -186,7 +186,7 @@ All implementation tests use synthetic data and isolated disposable test infrast
 - Suspension denies access and prevents new partner activity; reactivation is a new auditable event.
 - Membership grant/revoke/role changes require the correct partner-scoped permission and are audited.
 - A user with two memberships can access each authorized context and cannot access a third.
-- Revoked membership and suspended partner context fail on the next protected request.
+- Revoked membership, suspended partner and changed role fail on the next protected request after the revocation transaction commits; authoritative database validation occurs on every protected request with no in-memory authorization cache.
 - Stale session/context and guessed PartnerId/PartnerCode do not grant access.
 - Optimistic concurrency conflicts are handled without overwriting a newer decision.
 - Audit records contain actor, target, effective context, time, outcome and reason where required, and redact secrets/private evidence.
@@ -199,8 +199,8 @@ All implementation tests use synthetic data and isolated disposable test infrast
 - Object-ID substitution, query-filter manipulation and pagination/filter abuse do not cross tenant boundaries.
 - Reviewer/partner role separation is enforced at endpoint and service layers.
 - Suspension/revocation invalidates access independently of frontend state.
-- Request size, evidence metadata and rate-limit boundaries are enforced.
-- No endpoint exposes evidence via a public/static URL.
+- Request size, evidence metadata and rate-limit boundaries are enforced; no binary upload/download route or object-key field exists.
+- No endpoint exposes evidence via a public/static URL; Phase 3 contains no file upload, download, preview, object storage or scanning endpoint.
 - Idempotent/replayed approval requests cannot create duplicate partner records.
 
 ### Browser tests
@@ -255,7 +255,7 @@ Must explicitly assess:
 - Supported .NET/frontend/database versions and persistence approach.
 - Environment configuration and secret/key management.
 - Database migration ownership, rollback and concurrency strategy.
-- Evidence storage isolation, encryption, malware scanning and backup policy (if evidence upload is in scope).
+- Confirmation that binary evidence upload is out of Phase 3; no Phase 3 evidence object storage or scanning pipeline is to be provisioned.
 - Logging/monitoring, backup/restore, recovery objectives and operational ownership.
 - CI/CD boundaries and safe disposable test infrastructure.
 
@@ -282,3 +282,36 @@ Even after those gates:
 The Business Owner approved (A) deferring all binary file uploads from Phase 3, using structured evidence metadata and out-of-band verification reference IDs only, and (B) adopting a same-origin BFF with server-managed sessions, Secure/HttpOnly host-only cookies, SameSite=Strict as the default subject to documented compatibility review, anti-forgery tokens and server-side session/membership/role validation on every protected request. Session access must be invalidated/re-evaluated after logout, suspension, membership revocation or role change.
 
 The P3.1 addendum also specifies the Phase 3 lifecycle without Closed, metadata-only evidence, standalone EF/SQL migrations (never automatic at app startup), PostgreSQL xmin concurrency, bounded PartnerCode collision retries, and proposed duplicate-detection/role/invitation/last-owner safeguards. Refer to `PHASE-3.1-DETAILED-DESIGN-BASELINE.md` as the reconciled detailed design. That document distinguishes approved owner decisions from proposals still requiring reviewer/owner validation. This addendum does not lift the independent Security and Technical/Hosting gates; operational coding remains BLOCKED.
+
+
+## 13. P3.1 joint-review reconciliation — mandatory design mechanics
+
+### Last active Partner Owner — database serialization
+
+Every transaction that may revoke, suspend, disable or demote a Partner Owner membership must acquire the parent Partner row lock first, before counting active Owners:
+
+```sql
+SELECT id FROM partners WHERE id = @partnerId FOR UPDATE;
+```
+
+The lock is held until transaction completion. Then count active Partner Owner memberships and reject a mutation that would leave zero active Owners unless a verified replacement Owner is activated in that same transaction. All code paths use the same lock order (Partner row first, then membership rows in deterministic ID order). Membership mutation and append-only audit event commit atomically. PostgreSQL `xmin` protects row-level optimistic concurrency but does not replace this parent-row serialization lock.
+
+### Revocation SLA
+
+The Phase 3 revocation SLA is **0 seconds / immediate on subsequent protected requests after the revocation transaction commits**. Each request performs authoritative database validation of session, account, partner status, membership and permission. No in-memory authorization or membership cache is allowed. A request whose authorization check completed before the commit may remain in flight; every subsequent request whose check occurs after commit must fail closed.
+
+### Duplicate-detection HMAC policy
+
+Use a dedicated secret-manager-held HMAC-SHA-256 key with an explicit key version, separate from all other keys. Rotation introduces a new active version, computes new values for lawfully retained source values, queries both active and prior versions during a bounded migration window, verifies coverage, then retires and destroys the old key/version. Rotation cadence and retention require approval before coding. Exact normalized business-registration match and a match on both verified phone and verified email trigger restricted manual review; a single verified-contact match is weak signal only. No match automatically rejects an application. Matching normalization is deterministic/versioned, and public responses remain generic.
+
+### Session/MFA decisions that remain open
+
+The BFF/session architecture is selected, but exact idle and absolute session expiry, reauthentication triggers, concurrent-session policy and MFA requirement for Partner Owner/Admin/Staff must be approved before coding. MFA is mandatory for Partner Reviewer, Platform Technical Administrator and Security Auditor/Support. These open policy decisions remain explicit blockers; implementation must not invent values or silently weaken MFA.
+
+### Phase 3 lifecycle and evidence exclusions
+
+Phase 3 partner transitions are only PendingReview→Approved/Rejected and Approved↔Suspended. Rejected is terminal for that application; any permitted reapplication creates a new linked application. There is no Closed state, command, endpoint or UI. Evidence is metadata-only with opaque out-of-band reference IDs; no binary/object-key/upload/download/preview/scan capability exists in Phase 3.
+
+### Review disposition
+
+This reconciliation propagates the P3.1 design direction into the data model, API contracts, security model, system architecture and testing strategy. It does not close SEC-01/SEC-02/SEC-03/SEC-04 or THR-01/THR-02/THR-04/THR-05. Those require independent line-by-line inspection of the reconciled documents at the exact resulting commit, plus documented startup-validation and SDK/lockfile dispositions. Operational coding remains BLOCKED.
