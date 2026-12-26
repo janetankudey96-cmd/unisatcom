@@ -275,3 +275,10 @@ Even after those gates:
 **Current execution state:** Phase 3 implementation specification prepared; operational coding gate remains **BLOCKED pending independent Security and Technical/Hosting reviews**.
 
 **End of document**
+
+
+## Phase 3.1 detailed design decisions — approved 26 December 2026
+
+The Business Owner approved (A) deferring all binary file uploads from Phase 3, using structured evidence metadata and out-of-band verification reference IDs only, and (B) adopting a same-origin BFF with server-managed sessions, Secure/HttpOnly host-only cookies, SameSite=Strict as the default subject to documented compatibility review, anti-forgery tokens and server-side session/membership/role validation on every protected request. Session access must be invalidated/re-evaluated after logout, suspension, membership revocation or role change.
+
+The P3.1 addendum also specifies the Phase 3 lifecycle without Closed, metadata-only evidence, standalone EF/SQL migrations (never automatic at app startup), PostgreSQL xmin concurrency, bounded PartnerCode collision retries, and proposed duplicate-detection/role/invitation/last-owner safeguards. Refer to `PHASE-3.1-DETAILED-DESIGN-BASELINE.md` as the reconciled detailed design. That document distinguishes approved owner decisions from proposals still requiring reviewer/owner validation. This addendum does not lift the independent Security and Technical/Hosting gates; operational coding remains BLOCKED.
