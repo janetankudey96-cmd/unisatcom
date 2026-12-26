@@ -25,7 +25,7 @@ Exact roles, thresholds and dual-control rules require stakeholder approval.
 
 ## Authentication and browser/API protections
 
-Use a maintained identity solution with modern password hashing, account verification/recovery, lockout/rate limiting, session revocation and MFA for staff/finance/admin roles. Never store plaintext passwords or long-lived privileged browser secrets. Select same-origin BFF/cookie or bearer-token architecture before implementation. If cookies: Secure, HttpOnly, appropriate SameSite, narrow host/path, CSRF protection for unsafe requests, exact CORS origins and no wildcard credentials. If bearer: short lifetime, controlled refresh/revocation, XSS protections, no token in local/session storage unless a reviewed exception. Enforce HTTPS, HSTS at appropriate edge, strict input validation, safe headers, request bounds and anti-enumeration controls.
+Phase 3 uses the owner-selected same-origin BFF with server-managed opaque sessions. Cookies are Secure, HttpOnly and host-only, with SameSite=Strict as the default subject to documented compatibility review. State-changing requests require a session-bound anti-forgery token and server-side Origin/Referer validation. The BFF validates session, account, active partner status, membership and permission against authoritative database state on every protected request. No in-memory authorization or membership caching is permitted. Do not store session or bearer secrets in browser localStorage/sessionStorage; do not enable wildcard credentialed CORS or a cross-origin browser API. Rotate session identifiers after authentication and privilege/context changes; invalidate server-side on logout, account disablement, partner suspension, membership revocation and role change. Enforce HTTPS, HSTS at the edge, strict input validation, safe headers, request bounds, rate limits and anti-enumeration controls. Exact idle/absolute expiry and MFA policy are mandatory pre-coding decisions recorded below.
 
 ## Customer data and repair tracking
 
@@ -33,9 +33,9 @@ Recommended default: originating partner retains customer relationship; UNISATCO
 
 Partner/technician/admin views are separately filtered. Repair notes use explicit audience labels. Customer-facing warranty, failed-repair and dispute decisions are business/legal approvals; API must not silently promise refunds or warranties.
 
-## Repair image/document storage
+## Repair image/document storage — future Phase 4 only
 
-Use private object storage outside executable web roots. Generate opaque object keys; never trust user filename/path/MIME. Enforce allowlisted image/document formats, size/count/dimension/decompression limits, magic-byte/content parsing, malware scanning/quarantine, metadata stripping policy, encryption and short-lived authorized retrieval. Validate access against repair + partner/technician membership at every upload/download. Log uploader, content hash, scan state and read/write audit. Define attachment retention/legal hold before enabling uploads.
+Binary evidence/repair-file upload is excluded from Phase 3. Phase 3 stores structured evidence metadata and opaque out-of-band verification reference IDs only; no object keys, upload/download/preview routes, public/static URLs, file scan pipeline or object storage is permitted. Any future Phase 4 attachment capability requires a separate approved storage, malware scanning, access-control, retention and privacy design before implementation.
 
 ## Financial integrity
 
