@@ -24,3 +24,10 @@
 ## Safety constraints
 
 No real PII, partner/technician account, payment/payout, customer data or UNICOMMERCE API is used in tests. Never connect a test runner to an existing DB. Confirm service identity, DB name/port and disposable lifecycle before opt-in integration test runs. Tests must not remove/overwrite unrelated containers or persistent volumes.
+
+
+## Phase 3.1 required security and persistence tests
+
+Before operational coding can be considered ready, the test plan must include BFF session-cookie flags and rotation/expiry/revocation, CSRF token and Origin rejection, same-origin/no-wildcard-credentialed-CORS behavior, per-request membership/role revalidation, revocation during an active session, cross-tenant ID substitution, generic duplicate-review responses, invitation replay/expiry/recipient binding, recovery/offboarding, concurrent last-owner protection, terminal Rejected/no Closed lifecycle, bounded PartnerCode collision retry, PostgreSQL xmin conflicts, atomic status/audit events, standalone migration-job behavior, strict database identity assertions before teardown, and proof that no Phase 3 binary upload/download route exists.
+
+See `PHASE-3.1-DETAILED-DESIGN-BASELINE.md` for detailed acceptance cases. These are planned tests, not test results. Existing Phase 2 CI results do not establish these controls.
