@@ -1,6 +1,6 @@
 # UNISATCOM — Architecture Approval Workshop
 
-**Purpose:** Obtain explicit stakeholder decisions before foundation implementation. All statuses below remain **Open**. Recommendations are not approvals. No application code, packages, Git repository or database are created by this workshop.
+**Purpose:** Historical decision-workshop record and rationale for D-01–D-20. This document preserves the options and alternatives discussed; its former Open status snapshot is superseded by `OPEN-DECISIONS.md` and `PHASE-3B-DECISION-AND-APPROVAL-REGISTER.md`. Business Owner/Product Owner approval is recorded for all 20 approaches. The Business Owner confirms lawyer approval of the full package. Independent specialist and system-owner reviews remain pending as identified below. This workshop does not itself authorize implementation.
 
 ## Decision summary and gate counts
 
@@ -16,7 +16,7 @@ Counts are category memberships, not mutually exclusive counts: one decision can
 | INTEGRATION | 4 | Must be resolved before UNICOMMERCE API integration or cross-system customer/order handling. |
 | PRODUCTION | 11 | Must be resolved before live deployment/data collection/financial operations. |
 
-A gate label is not a decision outcome. All D-01 through D-20 are still **Open**; no stakeholder approval has been provided.
+A gate label is not a decision outcome or implementation authorization. D-01 through D-20 have Business Owner/Product Owner approval; the Business Owner confirms lawyer approval of the complete package, including USC-DPP-2026-001. Independent security, finance/accounting and technical/hosting reviews remain outstanding. Relevant operational and UNICOMMERCE owner sign-offs must also be retained or separately obtained where applicable.
 
 ## Decisions for workshop
 
@@ -222,4 +222,4 @@ A gate label is not a decision outcome. All D-01 through D-20 are still **Open**
 
 ## Completion/approval record
 
-All twenty decisions are currently **Open**. Record final decision, alternatives considered, rationale, approver name/role, date and evidence. No proposed option authorizes collecting real data, handling payments, creating external orders, deploying, or applying production migrations.
+All twenty decision approaches have Business Owner/Product Owner approval. The Business Owner confirms lawyer approval of the full package; retain written evidence. Specialist and system-owner sign-offs remain outstanding as listed in each decision and the Phase 3B register. These approvals do not authorize live data, authentication, operational workflows, financial operations, external orders/integrations, production deployment or migrations.
