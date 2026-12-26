@@ -1,16 +1,16 @@
 # UNISATCOM Retailer Partner Network — Implementation Roadmap
 
-**Status:** Phase 1B architecture review. No application code, Git repository, solution, frontend manifest, database, or migrations exist at the requested path. This roadmap describes future work only.
+**Status:** Phase 2 foundation is implemented and closed with conditions. D-01–D-20 have Business Owner/Product Owner approval; the Business Owner confirms lawyer approval of the full package. Phase 3C architecture and implementation-readiness review is in progress. Operational implementation remains gated by independent Security, Finance/Accounting and Technical/Hosting reviews and explicit phase authorization.
 
 ## Phase 1 — Inspection and architecture review (completed as documentation only)
 
 - Repository path did not exist; created root plus `docs/architecture/` only.
-- At initial inspection there was no Git metadata, branch, commit, solution, project manifest, app source, tests, migrations, or DB. Phase 2 later initialized local Git on `main` and scaffolded the technical projects; there are still no commits/remotes.
+- At initial inspection there was no Git metadata or application scaffold. Phase 2 subsequently created the local technical foundation, initialized Git, and published the repository to GitHub. The current branch-based documentation reconciliation is separate from the original local foundation history.
 - `dotnet` and `npm` executables are available, but project build/test commands cannot run without manifests.
 - Architecture proposals and Phase 2 status/operational documents describe design and current scaffold. No business functionality is implemented.
 - UNICOMMERCE files, history and database were not changed.
 
-**Human review gate:** Product/business, partner operations, finance, security/privacy/legal and UNICOMMERCE API owner review all `docs/architecture/` docs and record approvals in `OPEN-DECISIONS.md`. Decision classifications and the workshop are in `ARCHITECTURE-APPROVAL-WORKSHOP.md`; foundation proposal is in `PHASE-2-FOUNDATION-PLAN.md`. No decision is approved yet. Do not initialize Git or scaffold application projects until explicitly authorized and the gate is recorded.
+**Decision status:** Business Owner/Product Owner approved D-01–D-20; the Business Owner confirms lawyer approval of the complete package. See `OPEN-DECISIONS.md` and `PHASE-3B-DECISION-AND-APPROVAL-REGISTER.md`. Independent Security, Finance/Accounting and Technical/Hosting reviews remain outstanding. The UNICOMMERCE API owner must separately authorize any integration. Do not infer implementation authorization from decision approval.
 
 ## Phase 2 — Foundation (after approval)
 
@@ -46,4 +46,4 @@ Build scope-checked repair/commission/technician/parts reports and secure export
 
 ## Recommended next task
 
-Hold the architecture decision workshop and record approvals/blockers in `OPEN-DECISIONS.md`. Once blocking approvals are recorded, implement only Phase 2 foundation and isolated CI/testing; do not begin partner/repair/finance business code before architecture review sign-off.
+Complete Phase 3C readiness review: reconcile architecture documents, validate traceability from approved decisions to requirements/data/API/security controls, identify unresolved detailed design and acceptance criteria, and obtain independent Security, Finance/Accounting and Technical/Hosting reviews. Then present a bounded Phase 3 implementation plan for separate explicit authorization. Do not begin live authentication, real data, partner onboarding, repair workflows, financial operations, integrations or production work under this roadmap update.
