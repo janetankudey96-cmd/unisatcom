@@ -14,8 +14,8 @@
 
 ### Partner and membership
 
-- Application submit/status and staff-only decision operations. Evidence references are uploaded through controlled private-file flow.
-- Partner self-profile returns only current membership context; multi-business users select an authorized membership/context and the server rechecks it on every request.
+- Application submit/status and staff-only decision operations. Evidence accepts structured metadata and opaque out-of-band verification reference IDs only; there are no upload, download, preview or file-serving routes in Phase 3.
+- Partner self-profile returns only current membership context; multi-business users select an authorized membership/context and the server rechecks session, account, membership, partner status and permission on every protected request.
 - Staff partner list/detail/status/approval endpoints require specific permissions and audit reasons.
 - No public partner lookup by sequential ID. Guest tracking, if approved, uses an opaque high-entropy expiring bearer capability with minimal read-only fields and revocation.
 
@@ -73,3 +73,32 @@ Use 401 unauthenticated, 403 authenticated/forbidden, optionally 404 for unautho
 Phase 3 partner application evidence endpoints accept structured metadata and opaque out-of-band verification reference IDs only. No multipart upload, direct object-store upload, file download, preview, public/static evidence URL or binary content endpoint is permitted. The reference ID does not authorize retrieval.
 
 Browser-facing Phase 3 API traffic is same-origin through the BFF. Authentication uses a server-managed session cookie (Secure, HttpOnly, host-only; SameSite=Strict default subject to compatibility review) and anti-forgery token plus Origin validation for state-changing requests. The server validates session, active membership and permission on every protected request. No browser bearer-token storage or wildcard credentialed CORS. The Phase 3 lifecycle excludes Closed; Rejected is terminal for an application and any reapplication is a new linked application. Duplicate-review responses must be generic and must not disclose another applicant or application. See `PHASE-3.1-DETAILED-DESIGN-BASELINE.md` for the complete design and remaining review gates. These contracts are proposals, not implemented routes.
+
+
+## Phase 3.1 endpoint-to-role permission matrix
+
+This matrix is the Phase 3 authorization baseline. It is a design contract, not evidence that routes or permissions are implemented. Every listed operation also requires authenticated active session, active account, valid partner context where applicable, server-side tenant scoping, CSRF validation for state-changing browser requests, and audit where indicated.
+
+| Proposed operation / API capability | Applicant | Partner Owner | Partner Admin | Partner Staff | Partner Reviewer | Platform Technical Administrator | Security Auditor / Support |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Submit own application; read own application status | Own only | — | — | — | — | — | — |
+| Read review queue and application evidence metadata | — | — | — | — | Yes, assigned review scope | — | Read-only only if separately granted, ticket-bound |
+| Approve/reject application; suspend/reactivate partner | — | — | — | — | Yes, independent reviewer; never own application | — | — |
+| Read own partner profile/workspace | — | Yes | Yes | Yes, granted scope | — | — | Read-only only if separately granted, ticket-bound |
+| Update partner profile | — | Yes | Delegated fields only | — | — | — | — |
+| Invite ordinary Staff/Admin membership | — | Yes | Delegated ordinary staff actions only | — | — | — | — |
+| Revoke/demote ordinary membership | — | Yes, subject to last-Owner invariant | Delegated ordinary staff actions only; cannot alter ownership | — | — | — | — |
+| Grant, revoke or transfer Partner Owner | — | Owner transfer only with verified replacement and audited confirmation; cannot remove final active Owner | — | — | — | — | — |
+| Select active partner context | — | Own active memberships only | Own active memberships only | Own active memberships only | Assigned review context only | No partner context by technical role | Explicit time-limited scope only |
+| Technical health/configuration | — | — | — | — | — | Technical scope only; no implied business-data access | — |
+| Read audit/support evidence | — | Own partner-scoped permitted events | Delegated partner-scoped events | — | Review-scope events | Technical logs only, redacted | Read-only, time-limited, ticket/reason-bound |
+
+A dash means denied. No generic Admin role exists. No Phase 3 role receives repair, customer, technician, finance, payout or UNICOMMERCE permissions. Partner Admin cannot create/transfer an Owner or approve applications. Platform Technical Administrator cannot perform business approvals or obtain partner-data access merely by holding the technical role. Support/auditor access must be explicitly granted, read-only, scoped, ticket/reason-bound, time-limited and audited.
+
+## Phase 3.1 BFF, revocation and lifecycle contract
+
+All browser-facing Phase 3 requests use the same-origin BFF. Session cookies are server-managed, opaque, Secure, HttpOnly and host-only, with SameSite=Strict as the default subject to documented compatibility review. State-changing requests require a session-bound anti-forgery token and valid Origin/Referer policy. No browser bearer-token storage, wildcard credentialed CORS or cross-origin browser API is permitted.
+
+Authorization freshness SLA: **0 seconds / immediate on subsequent requests after the revocation transaction commits**. The BFF must read authoritative session/account/partner/membership/role state from the database for every protected request; no in-memory authorization or membership cache may be used. A request whose authorization check completed before the revocation commit may already be in flight and is not retroactively cancelled by this SLA; every subsequent protected request whose validation occurs after commit must fail closed. Session expiry durations and MFA policy remain explicit pre-coding Security/Business Owner decisions and must not be improvised by developers.
+
+The only Phase 3 partner lifecycle transitions are PendingReview→Approved/Rejected and Approved↔Suspended. Rejected is terminal for its application; reapplication, if permitted, is a new linked application. There is no Closed state, command or endpoint in Phase 3.
