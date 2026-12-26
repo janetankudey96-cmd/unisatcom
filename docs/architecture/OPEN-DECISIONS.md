@@ -83,3 +83,15 @@ This approval register supports documentation consolidation and continued gated 
 - Production credentials, production infrastructure changes, or external service connections.
 
 Each capability requires the applicable independent review, documented evidence, and separate explicit phase authorization. The UNISATCOM and UNICOMMERCE repositories, databases, identity systems, secrets, and deployments remain separate.
+
+
+## Phase 3.1 decision record — 26 December 2026
+
+Two additional Business Owner decisions are approved for P3.1 detailed design:
+
+| Reference | Decision | State |
+|---|---|---|
+| DDB-A | Defer all binary file uploads in Phase 3; use structured evidence metadata and out-of-band verification reference IDs only. | Approved by Business Owner, 26 Dec 2026 |
+| DDB-B | Adopt same-origin BFF with server-managed sessions, Secure/HttpOnly host-only cookies, SameSite=Strict default subject to documented compatibility review, anti-forgery tokens, and per-request server-side session/membership/role validation. | Approved by Business Owner, 26 Dec 2026 |
+
+These approvals authorize P3.1 documentation only. They do not authorize operational coding, PR merge, production deployment, live authentication/data or external integration. The six findings in USC-P3-IMP-001 are dispositioned in `PHASE-3.1-DETAILED-DESIGN-BASELINE.md`; IMP-03 and IMP-04 remain design proposals pending the required owner/reviewer validation. Independent Security and Technical/Hosting reviews remain outstanding. Repository visibility is unchanged.
