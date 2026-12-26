@@ -62,7 +62,7 @@ The browser communicates with one UNISATCOM origin. A same-origin ingress/revers
 
 ### Authorization and revocation
 
-Every protected request must resolve the authenticated subject and current session, then validate the requested active PartnerMembership and permission from authoritative server-side state. A caller-supplied PartnerId, PartnerCode or active-context cookie is only a selector, never proof of authorization. Membership/role/partner status changes must invalidate or re-evaluate existing sessions before the next protected request; no stale authorization cache may extend access beyond the defined revocation behavior. Define and test a measurable revocation propagation SLA before coding.
+Every protected request must resolve the authenticated subject and current session, then validate account status, partner status, active PartnerMembership and permission from authoritative database state. A caller-supplied PartnerId, PartnerCode or active-context cookie is only a selector, never proof of authorization. **Revocation SLA: 0 seconds / immediate for every subsequent protected request after the revocation transaction commits.** The BFF must perform database validation on every protected request and must not cache session, membership, role or authorization state in memory. A request whose authorization check completed before the revocation commit may remain in flight; the next request whose check occurs after commit must fail closed.
 
 ## 4. Partner application duplicate detection — IMP-03 design proposal
 
@@ -75,7 +75,7 @@ Proposed deterministic matching inputs, collected only where justified:
 
 Normalization rules must be versioned and deterministic. For matching at rest, use keyed HMAC values with a dedicated server-side secret and key version rather than unsalted hashes of low-entropy phone/email/registration values. Restrict match-result access to designated reviewers; audit every lookup and manual resolution. Do not collect a Ghana tax identifier solely to improve matching absent documented necessity and privacy/legal approval. Define manual review for shared family/agent contact details and legitimate multi-branch businesses; no automatic rejection based only on a contact match.
 
-Applicant-facing submission responses must be generic and must not reveal the matched record, its owner, status or existence. Return the same neutral acceptance shape (for example, 202 Accepted with a generic tracking reference) for submissions routed to manual duplicate review. Rate-limit and monitor repeated attempts. Exact matching thresholds, key rotation and retention require Security/privacy review before implementation.
+Applicant-facing submission responses must be generic and must not reveal the matched record, its owner, status or existence. Return the same neutral acceptance shape (for example, 202 Accepted with a generic tracking reference) for submissions routed to manual duplicate review. Rate-limit and monitor repeated attempts. Matching policy: an exact normalized business-registration identifier match, where collection is justified, or a match on both verified normalized business phone and verified business email routes to restricted manual review; a single verified-contact match is a weak signal only. No match automatically rejects an application. Key management: use a dedicated secret-manager-held HMAC-SHA-256 key, separate from other secrets, with an explicit key version stored beside each matching value. Rotate by activating a new version, computing new values for lawfully retained source values, querying active and prior versions during a bounded migration window, verifying coverage, then retiring the prior key and values. Rotation cadence, retention and normalization policy require Security/privacy approval before implementation.
 
 ## 5. Roles, invitations, recovery and last-owner safeguards — IMP-04 design proposal
 
@@ -102,7 +102,7 @@ This is a proposed Phase 3 matrix, not authorization to implement all listed fun
 
 ### Last active Partner Owner invariant
 
-A partner must retain at least one active Partner Owner. Reject any transaction that would remove, suspend, disable or demote the final active Owner unless the same atomic operation assigns and activates a verified replacement Owner. Enforce this in domain/application logic and with database-level concurrency-safe protection; concurrent owner-removal attempts must not leave zero active Owners. Define an audited recovery/escalation process for an inaccessible or deceased owner with independent verification. Exact legal authority and exceptional recovery approvals remain owner/legal decisions.
+A partner must retain at least one active Partner Owner. Reject any transaction that would remove, suspend, disable or demote the final active Owner unless the same atomic operation assigns and activates a verified replacement Owner. **Database serialization requirement:** every transaction that could mutate an active Owner membership must first lock the parent Partner row inside the transaction using `SELECT id FROM partners WHERE id = @partnerId FOR UPDATE`; only after acquiring that lock may it count active Owner memberships. All ownership mutation paths must use this lock first, then lock membership rows in deterministic ID order. Persist the membership change and audit event atomically. PostgreSQL `xmin` protects individual rows but does not replace this parent-row lock. Concurrent owner-removal attempts must never leave zero active Owners. Define an audited recovery/escalation process for an inaccessible or deceased owner with independent verification. Exact legal authority and exceptional recovery approvals remain owner/legal decisions.
 
 ## 6. Partner lifecycle boundary — IMP-06
 
@@ -178,7 +178,8 @@ Security/Technical approval of this design is not a Ghana legal/privacy opinion,
 - [x] Business Owner approved same-origin BFF/session direction.
 - [x] Documented Phase 3 lifecycle exclusion of Closed.
 - [x] Documented standalone migrations, xmin and bounded PartnerCode retry baseline.
-- [ ] Reconcile every affected baseline artifact and verify no contradictory active text remains.
+- [x] Reconcile DATA-MODEL.md, API-CONTRACTS.md, SECURITY-MODEL.md, SYSTEM-ARCHITECTURE.md, TESTING-STRATEGY.md and USC-P3-IMP-001 with the approved P3.1 design and joint-review precision notes.
+- [ ] Independent reviewers inspect the reconciled artifacts at one exact commit and verify no contradictory active text remains.
 - [ ] Complete endpoint-to-role matrix and owner invitation/recovery/offboarding approval.
 - [ ] Security reviewer inspects all required baseline documents and closes applicable findings.
 - [ ] Technical/Hosting reviewer inspects all required baseline documents and closes applicable findings.
