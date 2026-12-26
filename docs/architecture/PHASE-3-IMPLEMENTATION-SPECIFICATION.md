@@ -66,9 +66,9 @@ The following is a logical model, not a migration instruction. Final schema and 
 - **PartnerApplication** — applicant subject/contact reference, submitted profile fields, evidence metadata/references, state, submission version, timestamps.
 - **Partner** — internal UUID, unique PartnerCode, approved business profile, status, status reason, approval actor/time, concurrency version.
 - **PartnerMembership** — PartnerId, UserId, scoped role, status, grant/revoke actor and timestamps, concurrency version.
-- **PartnerStatusEvent** — append-only event for submission, approval, rejection, suspension, reactivation and closure.
+- **PartnerStatusEvent** — append-only event for submission, approval, rejection, suspension and reactivation. Phase 3 has no closure state, command or event.
 - **AuditEvent** — actor/service, effective partner context, action, target, UTC timestamp, outcome, reason/correlation and redacted change summary.
-- **EvidenceReference** — opaque private object key, evidence type, content digest, size/media metadata, scan/verification state, uploader, access classification and retention metadata. Actual storage provider and retention are unresolved review items.
+- **EvidenceMetadata** — controlled evidence type, applicant checklist/assertion, opaque out-of-band verification reference ID, verification state, reviewer/time/reason and retention/disposition metadata. The reference is not a URL, object key, token or authorization capability. No binary, digest, size/media, uploader, scan or object-storage fields exist in Phase 3.
 
 ### Required invariants and constraints
 
