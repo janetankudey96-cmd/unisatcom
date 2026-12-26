@@ -16,7 +16,7 @@
 - `Partner`: internal ID, unique PartnerCode, legal/trading name, verified profile fields, market/currency, status and reason, reviewer/approval timestamps, version.
 - `PartnerApplication`: applicant, submitted profile/evidence metadata, verification checklist, state, reviewer decision/reason and timestamps. Phase 3 evidence is metadata-only: controlled type, checklist/assertion, opaque out-of-band verification reference ID, verification state, reviewer/time/reason and retention/disposition metadata. The reference is not a URL, object key, token or authorization capability.
 - `PartnerMembership`: PartnerId + UserId + scoped role/status, inviter/approver, starts/ends, unique active membership rule and PostgreSQL `xmin` concurrency token. Supports multiple partners per user and multiple users per partner.
-- `PartnerStatusEvent`: append-only submission/approval/rejection/suspension/reactivation/closure history.
+- `PartnerStatusEvent`: append-only submission/approval/rejection/suspension/reactivation history. Phase 3 defines no closure event.
 - `Role`, `Permission`, and scoped grants: permissions are evaluated in partner and organization context, never solely from a user-wide role.
 - `TechnicianProfile`: optional account, employment/contract status, qualification/coverage metadata; no unneeded sensitive information.
 
