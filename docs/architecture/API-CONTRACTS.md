@@ -66,3 +66,10 @@ For reads, short timeout and bounded retry with exponential backoff/jitter for t
 ## Errors, authorization, evolution
 
 Use 401 unauthenticated, 403 authenticated/forbidden, optionally 404 for unauthorized object non-disclosure, 409 concurrency/idempotency/state conflict, 422 semantic validation, 429 throttled, sanitized 5xx. Error bodies expose stable code/message/trace ID only. Contract changes are compatibility-checked; breaking changes require a new major API version and migration plan. Mock provider tests precede sandbox contract tests; production credentials are never used in CI.
+
+
+## Phase 3.1 API contract addendum — 26 December 2026
+
+Phase 3 partner application evidence endpoints accept structured metadata and opaque out-of-band verification reference IDs only. No multipart upload, direct object-store upload, file download, preview, public/static evidence URL or binary content endpoint is permitted. The reference ID does not authorize retrieval.
+
+Browser-facing Phase 3 API traffic is same-origin through the BFF. Authentication uses a server-managed session cookie (Secure, HttpOnly, host-only; SameSite=Strict default subject to compatibility review) and anti-forgery token plus Origin validation for state-changing requests. The server validates session, active membership and permission on every protected request. No browser bearer-token storage or wildcard credentialed CORS. The Phase 3 lifecycle excludes Closed; Rejected is terminal for an application and any reapplication is a new linked application. Duplicate-review responses must be generic and must not disclose another applicant or application. See `PHASE-3.1-DETAILED-DESIGN-BASELINE.md` for the complete design and remaining review gates. These contracts are proposals, not implemented routes.
