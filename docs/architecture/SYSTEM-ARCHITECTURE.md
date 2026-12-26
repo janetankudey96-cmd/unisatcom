@@ -1,6 +1,6 @@
 # UNISATCOM Retailer & Mobile Repair Partner Network — System Architecture
 
-**Current status:** Phase 2 foundation closed with conditions. Phase 3 is not authorized. This document distinguishes the implemented local/test foundation from unapproved future proposals. UNISATCOM is separate from UNICOMMERCE; the current repository is not an operational retailer or repair portal.
+**Current status:** Phase 2 foundation closed with conditions. D-01–D-20 have Business Owner/Product Owner approval, and the Business Owner confirms lawyer approval of the full decision package. Phase 3 architecture/readiness planning may proceed; operational implementation remains gated by independent Security, Finance/Accounting and Technical/Hosting reviews and separate phase authorization. The current repository remains a local/test foundation, not an operational retailer or repair portal. UNISATCOM is separate from UNICOMMERCE.
 
 ## 1. Current implemented architecture
 
@@ -35,9 +35,9 @@ Current API capabilities are limited to:
 | `GET /health/ready` | Reports readiness, including configured local/test database connectivity. |
 | `GET /api/v1/system/status` | Reports application/environment and disabled business-feature status. |
 
-## 4. Planned future architecture — proposal only, not deployed or approved
+## 4. Planned future architecture — approved business direction, not deployed or implementation-authorized
 
-The following preserves previously documented architectural proposals. It describes no current capability and grants no implementation authority. Business/product, partner operations, finance, security/privacy/legal, and relevant system owners must resolve applicable decisions before future implementation.
+The following preserves the approved business/architecture direction for future capabilities. It describes no current capability and grants no implementation authority. Independent specialist reviews, applicable operational/system-owner sign-offs, detailed design, and explicit phase-specific implementation authorization remain prerequisites.
 
 ### Candidate modules and ownership
 
@@ -57,19 +57,19 @@ A proposed topology has retailer/technician/staff browsers connecting over HTTPS
 
 ### Tenant, repair, and commission proposals
 
-- A proposed tenant model uses `Partner` as the business tenant and `PartnerMembership` to link users to one or more partners with scoped roles. Membership and active-context authorization remain unresolved.
-- A proposed customer boundary keeps the originating partner accountable for its customer relationship, with UNISATCOM coordinating workflows and holding only minimum necessary data. UNICOMMERCE remains authoritative for its own commerce customer/order flows. Business/privacy owners must decide this; see D-06.
+- The approved direction uses `Partner` as the business tenant and `PartnerMembership` to link users to one or more partners with scoped roles. Detailed role/permission matrices, session context and server-side authorization design require Security review before implementation.
+- The approved D-06 boundary keeps the originating partner accountable for its repair customer relationship, with UNISATCOM using minimum necessary data. UNICOMMERCE remains independently authoritative for its own commerce customer/order flows; no automatic data sharing is allowed. Preserve legal approval evidence and complete operational privacy controls before live data.
 - A proposed technician transfer requires an authorized dispatcher, reason, preserved assignment history, and appropriately scoped access for current/prior assignees.
-- Warranty and dispute responsibilities are unresolved. Prior proposal: partner handles customer-facing repair warranty; UNISATCOM records/routes platform and partner-process disputes; UNICOMMERCE handles product/parts/order/payment matters under its own terms. Business/legal approval is required.
-- Optional guest repair tracking was proposed using an opaque, high-entropy, hashed, expiring/revocable token, rate limits, and minimal status-only disclosure. Approval is required.
+- D-07 approves the responsibility split: the responsible repair provider owns workmanship warranty; UNISATCOM coordinates platform/partner disputes; UNICOMMERCE owns its own parts/order/payment remedies. No warranty promise becomes effective until applicable terms are documented and approved.
+- D-09 approves optional guest tracking only with an opaque, high-entropy, hashed, expiring/revocable token, rate limits and status-only disclosure. Security and privacy review and separate feature authorization are required before implementation.
 - A proposed commission basis uses an eligible accepted repair quote labour/service subtotal, excluding parts, tax, discounts, and later refunded/credited amounts; applies an effective-dated rule; and snapshots calculation inputs. Formula, rounding, triggers, tax, currency, payout, and dispute rules remain open.
 - A proposed lifecycle has pending, approved, paid-after-reconciliation, and reversal-by-linked-immutable-entry states. No such ledger or financial workflow exists in the current repository.
 
-These proposals are not approvals. D-01 through D-20 remain Open in `OPEN-DECISIONS.md`; recommendations there must not be silently approved or implemented.
+D-01 through D-20 are approved at Business Owner/Product Owner level as recorded in `OPEN-DECISIONS.md` and `PHASE-3B-DECISION-AND-APPROVAL-REGISTER.md`. The approvals establish business direction only; they do not create current capabilities or authorize implementation.
 
-The prior detailed proposals are retained as unresolved: per-operation authorization against an explicitly selected PartnerMembership; originating-partner accountability for customer relationships and minimum-data coordination by UNISATCOM; dispatcher-authorized technician transfer with reason/history and limited access; proposed repair warranty/dispute split subject to business/legal approval; optional opaque, high-entropy, hashed, expiring/revocable guest tracking with minimal status disclosure and rate limiting; and a proposed commission basis using eligible accepted repair labour/service subtotal, excluding parts, tax, discounts, and refunded/credited amounts, with an effective-dated rule and input snapshot. The earlier commission lifecycle proposal was Pending on eligible completion/QA, Approved after review, Paid only after reconciliation, and Reversed via linked immutable entry; adjustments would be separately approved and traceable. Formula, triggers, rounding, tax, currency, payout, and dispute rules remain open.
+The approved directions include per-operation authorization against explicit PartnerMembership; originating-partner accountability and minimum-data handling; dispatcher-authorized technician transfer with reason/history; the approved warranty/dispute responsibility split; optional restricted guest tracking; and the approved commission basis/lifecycle and immutable adjustment approach. Exact rates, triggers, rounding, tax, payout cadence, dispute windows and thresholds still require Finance/Accounting and relevant operational approvals before financial implementation.
 
-The prior integration/operations proposal is also retained as unresolved: UNICOMMERCE remains authoritative for its commerce data, and future integration would use minimal external IDs/read snapshots, bounded timeouts, safe retries, write idempotency, and reconciliation for unknown outcomes. The proposed data conventions were UTC timestamps, ISO currency, and decimal amounts; GHS was only a proposal, and any NGN/USD expansion would require market-specific decisions. Any future production proposal would require isolated environment resources, least-privileged identities, verified TLS, secret-store configuration, encrypted backups, reviewed migrations, defined recovery objectives, incident contacts, retention, and monitoring. These are not current capabilities, approvals, or authorization.
+The approved integration principles preserve UNICOMMERCE authority over its commerce data and require a separately authorized, narrowly scoped API, idempotent writes, safe retries and reconciliation of unknown outcomes. No UNICOMMERCE owner/API authorization or integration capability is currently established. GHS is the approved initial operating-currency direction; provider selection and operational payout rules remain subject to Finance/Legal due diligence. Production infrastructure, hosting, residency, TLS, secrets, backups, recovery objectives, incident contacts, retention and monitoring remain subject to independent review and approval.
 
 ## 5. UNISATCOM / UNICOMMERCE separation and integration boundary
 
@@ -85,4 +85,4 @@ The current foundation is local/test only. Production configuration, deployment,
 
 ## 7. Unresolved decisions and approvals
 
-D-01 through D-20 in `OPEN-DECISIONS.md` remain Open. Recommendations are not approvals. Preserve the existing threat model, integration boundaries, security decisions, and recorded Phase 2 conditions. No architecture proposal or roadmap entry authorizes Phase 3. Phase 3 and all listed business capabilities remain unauthorized pending separate explicit approval and required decision records.
+D-01 through D-20 in `OPEN-DECISIONS.md` are approved at Business Owner/Product Owner level; the Business Owner confirms lawyer approval of the complete package. Independent Security, Finance/Accounting and Technical/Hosting reviews remain outstanding. The threat model, integration boundaries and Phase 2 conditions remain in force. This readiness review does not authorize operational Phase 3 implementation, live authentication/data, financial operations, UNICOMMERCE integration or production deployment. Those require completion of applicable reviews and separate explicit phase authorization.
