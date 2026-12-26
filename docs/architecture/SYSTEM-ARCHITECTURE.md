@@ -86,3 +86,10 @@ The current foundation is local/test only. Production configuration, deployment,
 ## 7. Unresolved decisions and approvals
 
 D-01 through D-20 in `OPEN-DECISIONS.md` are approved at Business Owner/Product Owner level; the Business Owner confirms lawyer approval of the complete package. Independent Security, Finance/Accounting and Technical/Hosting reviews remain outstanding. The threat model, integration boundaries and Phase 2 conditions remain in force. This readiness review does not authorize operational Phase 3 implementation, live authentication/data, financial operations, UNICOMMERCE integration or production deployment. Those require completion of applicable reviews and separate explicit phase authorization.
+
+
+## Phase 3.1 architecture decision addendum — 26 December 2026
+
+The Business Owner selected a same-origin BFF topology for the Phase 3 browser portal. Browser requests use one UNISATCOM origin; the ingress/reverse proxy routes to the portal and BFF/API. The BFF owns server-managed sessions and enforces server-side session, membership and role checks on every protected request. Browser sessions use Secure, HttpOnly, host-only cookies with SameSite=Strict as the default, subject to documented compatibility review, and anti-forgery protection for state-changing requests. No cross-origin browser bearer-token architecture is selected. UNICOMMERCE remains separate; no shared cookies, identity, sessions, databases or secrets.
+
+Phase 3 binary evidence uploads are deferred. Evidence uses structured metadata and out-of-band verification reference IDs only; no private object storage, file upload/download or scanning workflow is in Phase 3. This addendum supersedes earlier text describing the same-origin/cross-origin topology and cookie/bearer choice as undecided. See `PHASE-3.1-DETAILED-DESIGN-BASELINE.md` for controls and open reviewer conditions. This is a design decision, not deployed architecture.
