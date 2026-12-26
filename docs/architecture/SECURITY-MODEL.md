@@ -65,3 +65,10 @@ Confirm GHS as initial operating/reporting currency and define decimal/minor-uni
 ## Verification before launch
 
 Test cross-tenant IDOR and multi-membership context switching; technician transfer revocation; every endpoint role matrix; CSRF/session/logout; guest tracking guessing/replay/expiry; upload content/parser abuse; ledger duplicate/reversal and payout approvals; integration auth/timeout/replay/unknown outcome; backup restore; secret/dependency scans; independent security assessment and staged incident exercise.
+
+
+## Phase 3.1 approved authentication/evidence addendum — 26 December 2026
+
+The Business Owner has selected the same-origin BFF with server-managed sessions, Secure/HttpOnly host-only cookies, SameSite=Strict as the default subject to documented compatibility review, and anti-forgery tokens plus Origin validation for state-changing requests. Every protected request revalidates session, account, active partner membership and permission server-side. Logout, suspension, membership revocation and role changes require server-side invalidation/re-evaluation. Browser storage must not contain session or bearer secrets. This supersedes the earlier undecided cookie-versus-bearer sentence above. Phase 3 binary evidence uploads are deferred; only structured metadata and out-of-band reference IDs are permitted. No object keys, raw files, upload/download routes or public evidence URLs in Phase 3.
+
+See `PHASE-3.1-DETAILED-DESIGN-BASELINE.md` for cookie/CSRF controls, proposed role matrix, invitation/recovery/offboarding safeguards, duplicate detection, last-owner invariant and remaining review conditions. These are design requirements, not implemented controls or independent Security approval.
