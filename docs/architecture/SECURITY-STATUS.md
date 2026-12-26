@@ -33,7 +33,7 @@
 
 ## Required next security gates
 
-1. Approve D-17 identity/session and D-01/D-02 tenant membership model before auth/authorization implementation.
+1. Complete independent Security review of the Business Owner/Product Owner-approved D-17 identity/session and D-01/D-02 tenant membership direction before auth/authorization implementation.
 2. Approve D-06 customer-data role and D-18 Ghana privacy/legal/recordkeeping review before collecting PII.
 3. Threat-model implementation, role matrix, cross-tenant tests, dependency/secret scans and security review before enabling users.
 4. Select secret/key management, TLS topology, private storage, audit retention, monitoring and backup/restore before staging.
